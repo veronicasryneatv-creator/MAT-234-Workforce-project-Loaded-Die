@@ -10,7 +10,8 @@ The rig uses an Arduino Nano, an SG90 servo, a TCS34725 color sensor, and a push
 
 ## Finished Build
 
-![Finished build (photo to be added)](photos/finished_build.jpeg)
+<img width="5712" height="4284" alt="finished_build" src="https://github.com/user-attachments/assets/fe4b04d3-fcd6-405c-a3d1-98df9b84a48f" />
+
 
 ## Wiring Table
 
