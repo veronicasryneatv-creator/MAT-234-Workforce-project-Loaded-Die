@@ -1,0 +1,99 @@
+Loaded Die Auditor: Regression Report 
+MAT 234 
+Summary 
+We used regression to ask whether each of two dice is fair. In 300 rolls per die, we found no 
+significant evidence against fairness for the unweighted die (p = 0.823) and strong evidence 
+against it for the weighted die (p ≈ 1.004 × 10⁻⁷). 
+
+Data 
+The cleaned dataset has 600 records, 300 for each die. A fair die would show each face about 
+50 times. 
+Die 
+Face 
+1 
+Face 
+2 
+Face 
+3 
+Face 
+4 
+Face 
+5 
+Face 
+6 
+Unweighte
+d 
+Weighted 
+Method 
+53 
+34 
+54 
+33 
+52 
+42 
+42 
+52 
+47 
+48 
+52 
+91 
+For each die, we fit a Poisson regression with a log link to the six face counts, using face as a 
+categorical predictor and face 1 as the reference: 
+log E[count of face f] = β₀ + β_f 
+The null hypothesis is that β₂ through β₆ all equal zero, meaning every face is equally likely. The 
+alternative is that at least one differs from zero. A likelihood-ratio test compares this model with 
+an intercept-only model (5 degrees of freedom, significance level 0.05, critical value 11.070). 
+The analysis assumes that rolls are independent and faces are recorded correctly. 
+We also fit an intercept-only logistic regression for each die to estimate the probability of rolling 
+a 6. 
+Results 
+Overall test of fairness 
+Die G² p-value Decision 
+Unweighte
+d 2.184 0.823 Fail to reject H0 
+Weighted 40.85
+4 
+1.004 × 
+10⁻⁷ Reject H0 
+Face coefficients 
+Each coefficient is the log of a face’s count divided by the count for face 1. 
+Face vs. face 
+1 
+Unweighted β 
+(SE) p Weighted β 
+(SE) p 
+2 0.019 (0.193) 0.92
+3 −0.030 (0.244) 0.903 
+3 −0.019 (0.195) 0.92
+2 0.211 (0.231) 0.360 
+4 −0.233 (0.207) 0.26
+0 0.425 (0.221) 0.054 
+5 −0.120 (0.200) 0.54
+9 0.345 (0.224) 0.124 
+6 −0.019 (0.195) 0.92
+2 0.984 (0.201) < 
+0.001 
+For the weighted die, face 6 was observed about 2.68 times as often as face 1. These individual 
+p-values only compare each face with face 1 and are not adjusted for multiple comparisons, so 
+the overall test is the basis for the decision. 
+Probability of rolling a 6 
+Die Estimat
+e 
+95% Wald confidence 
+interval 
+Unweighte
+d 17.33% 13.46% to 22.04% 
+Weighted 30.33% 25.40% to 35.77% 
+A fair die has a probability of 16.67%. That value is inside the unweighted interval and well 
+below the weighted one. The weighted interval is exploratory because face 6 was singled out 
+after seeing the data. 
+Conclusion 
+The unweighted results are consistent with a fair die, although this does not prove it is fair. The 
+weighted results show that the faces are not equally likely, with face 6 appearing far more often 
+than expected. A chi-square goodness-of-fit test on the same counts (2.120 and 45.960) led to 
+the same decisions. 
+Limitations 
+Because the rolls were simulated using AI, these results describe only the dataset. They do not 
+show whether any physical die is fair, identify where a die was weighted, or validate the sensor 
+hardware. Testing the physical dice would require at least 300 recorded rolls of each, after 
+checking the color classification against rolls observed by hand.
